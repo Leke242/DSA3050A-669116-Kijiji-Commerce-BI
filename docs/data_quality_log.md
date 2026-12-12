@@ -10,10 +10,16 @@
 
 ## 2. Blank discounts
 
-- **Issue:** Some DiscountProduct values were blank.
-- **Transformation:** Replaced blanks with zero, following the business rule.
-- **Validation:** Check the column for remaining blanks.
-- **Affected records:**539 blank discounts were replaced with zero, as required by the business rule.
+- **Issue:** The original DiscountPct column contained blank values.
+- **Detection:** Entire-dataset profiling identified 539 blank values out
+  of 36,073 order lines (approximately 1.49%).
+- **Transformation:** The column was renamed DiscountProduct, and blank
+  discounts were replaced with zero, in line with the business rule.
+- **Validation:** At the final Power Query step, DiscountProduct was a
+  whole-number column with 36,073 rows, no errors and no empty values.
+  The number of zero values increased from 15,172 to 15,711—a difference
+  of 539, matching the original blank count.
+- **Result:** Pass. All order-line rows were retained.
 
 ## 3. Inconsistent sales channel labels
 
