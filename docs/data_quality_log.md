@@ -6,14 +6,14 @@
 - **Transformation:** Parsed each format explicitly in Power Query.
 - **Validation:** Check for errors and blank dates after parsing and compare
   selected dates with the original source.
-- **Affected records:** To be counted from the source.
+- **Affected records:** 11,708 of 12,000 records contained hyphens. The remaining 292 did not contain hyphens. Both formats were addressed in the date conversion..
 
 ## 2. Blank discounts
 
 - **Issue:** Some DiscountProduct values were blank.
 - **Transformation:** Replaced blanks with zero, following the business rule.
 - **Validation:** Check the column for remaining blanks.
-- **Affected records:** To be counted before the replacement step.
+- **Affected records:**539 blank discounts were replaced with zero, as required by the business rule.
 
 ## 3. Inconsistent sales channel labels
 
@@ -21,7 +21,7 @@
 - **Transformation:** Standardized labels and applied Clean and Trim.
 - **Validation:** Check that the final distribution contains In-store, Web,
   Mobile App and Marketplace.
-- **Affected records:** To be counted before the cleaning steps.
+- **Affected records:** 203 records with these lowercase labels.
 
 ## 4. Return quantities and line grain
 
